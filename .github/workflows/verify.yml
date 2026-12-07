@@ -96,7 +96,7 @@ jobs:
         fetch-depth: 0
         ref: ${{ needs.paths-filter.outputs.ref || inputs.ref || github.sha }}
         persist-credentials: false
-    - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
       with:
         go-version-file: go.mod
         cache-dependency-path: '**/go.sum'
@@ -125,7 +125,7 @@ jobs:
     - if: startsWith(matrix.group, 'eval-')
       run: docker exec -i "${{ job.services['evaluation-postgres'].id }}" psql -U evaluation -d evaluation_tests < deploy/mlflow/eval-control.sql
     - if: matrix.group == 'contracts'
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
       with:
         node-version: 24.21.0
     - run: make check check-group=${{ matrix.group }}
@@ -170,7 +170,7 @@ jobs:
       with:
         ref: ${{ needs.paths-filter.outputs.ref || inputs.ref || github.sha }}
         persist-credentials: false
-    - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
       with:
         go-version-file: go.mod
         cache-dependency-path: '**/go.sum'
@@ -209,7 +209,7 @@ jobs:
         fetch-depth: 0
         ref: ${{ needs.paths-filter.outputs.ref || inputs.ref || github.sha }}
         persist-credentials: false
-    - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
       with:
         go-version-file: go.mod
         cache-dependency-path: '**/go.sum'
@@ -231,7 +231,7 @@ jobs:
         key: models-${{ runner.os }}-py${{ steps.python.outputs.python-version }}-${{ hashFiles('third_party/e5/model-lock.json', 'plugins/core-ingest/profile.json',
           'third_party/tokenizer/requirements-linux-x86_64.txt') }}
     - if: matrix.part == 'demo'
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
       with:
         node-version: 24.21.0
         cache: npm
@@ -274,7 +274,7 @@ jobs:
         fetch-depth: 0
         ref: ${{ needs.paths-filter.outputs.ref || inputs.ref || github.sha }}
         persist-credentials: false
-    - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
       with:
         go-version-file: go.mod
         cache-dependency-path: '**/go.sum'
@@ -321,7 +321,7 @@ jobs:
       with:
         persist-credentials: false
         ref: ${{ needs.paths-filter.outputs.ref || inputs.ref || github.sha }}
-    - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
       with:
         go-version-file: go.mod
         cache-dependency-path: '**/go.sum'
@@ -449,7 +449,7 @@ jobs:
         syft "registry:$image" --output spdx-json=sbom.spdx.json
     - name: Reject critical vulnerabilities with an available fix
       run: bash scripts/scan_image.sh "registry:$IMAGE"
-    - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
       with:
         go-version-file: tools/cosign/go.mod
         cache-dependency-path: tools/cosign/go.sum
@@ -514,7 +514,7 @@ jobs:
       with:
         ref: ${{ needs.paths-filter.outputs.ref || inputs.ref || github.sha }}
         persist-credentials: false
-    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
       with:
         node-version: 24.21.0
         cache: npm
